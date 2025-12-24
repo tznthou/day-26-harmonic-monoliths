@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Harmonic Monoliths | 和聲巨石</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="A generative music installation - conduct an evolution of sound">
+
+  <!-- [H05 Fix] Content Security Policy - relaxed for Web Audio API -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com 'unsafe-inline' 'unsafe-eval' blob:;
+    style-src 'self' 'unsafe-inline';
+    connect-src 'self' blob: data:;
+    media-src 'self' blob: data:;
+    worker-src 'self' blob:;
+    img-src 'self' data:;
+  ">
+
+  <!-- Tailwind CSS (dynamic CDN - cannot use SRI) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tone.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bass': '#4A1A6B',
+            'pad': '#D4820E',
+            'arp': '#0E8E9E',
+            'texture': '#E6B84D',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-black overflow-hidden">
+
+  <!-- Start Screen -->
+  <div id="start-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-orange-900 via-purple-900 to-black">
+    <h1 class="text-4xl md:text-6xl font-light text-white/90 mb-4 tracking-widest">
+      THE HARMONIC MONOLITHS
+    </h1>
+    <p class="text-white/50 text-sm md:text-base mb-12 tracking-wide">
+      和聲巨石
+    </p>
+    <button id="start-btn" class="group relative px-12 py-4 border border-white/30 text-white/70 hover:text-white hover:border-white/60 transition-all duration-500 tracking-widest text-sm">
+      <span class="relative z-10">BEGIN</span>
+      <div class="absolute inset-0 bg-white/5 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+    </button>
+    <p class="text-white/30 text-xs mt-8">
+      Click the monoliths to awaken their voices
+    </p>
+  </div>
+
+  <!-- Guide Screen -->
+  <div id="guide-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-gradient-to-b from-orange-900 via-purple-900 to-black opacity-0 pointer-events-none transition-opacity duration-1000">
+
+    <h2 class="text-2xl md:text-3xl font-light text-white/70 mb-12 tracking-widest">
+      四柱之聲
+    </h2>
+
+    <!-- Four Monolith Descriptions -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 px-8 max-w-4xl">
+
+      <!-- Bass -->
+      <div class="flex flex-col items-center text-center">
+        <div class="w-4 h-16 mb-4 rounded-sm" style="background: linear-gradient(180deg, #8B5CF6 0%, #4A1A6B 100%);"></div>
+        <p class="text-white/80 text-sm mb-1">深淵</p>
+        <p class="text-white/40 text-xs leading-relaxed">
+          大地的心跳<br>
+          從腳底傳來的<br>
+          古老共鳴
+        </p>
+      </div>
+
+      <!-- Pad -->
+      <div class="flex flex-col items-center text-center">
+        <div class="w-4 h-16 mb-4 rounded-sm" style="background: linear-gradient(180deg, #F59E0B 0%, #D4820E 100%);"></div>
+        <p class="text-white/80 text-sm mb-1">雲層</p>
+        <p class="text-white/40 text-xs leading-relaxed">
+          夕陽的溫度<br>
+          輕輕包覆著<br>
+          所有的存在
+        </p>
+      </div>
+
+      <!-- Arpeggio -->
+      <div class="flex flex-col items-center text-center">
+        <div class="w-4 h-16 mb-4 rounded-sm" style="background: linear-gradient(180deg, #06B6D4 0%, #0E8E9E 100%);"></div>
+        <p class="text-white/80 text-sm mb-1">流水</p>
+        <p class="text-white/40 text-xs leading-relaxed">
+          光的折射<br>
+          在石縫間<br>
+          跳躍穿梭
+        </p>
+      </div>
+
+      <!-- Texture -->
+      <div class="flex flex-col items-center text-center">
+        <div class="w-4 h-16 mb-4 rounded-sm" style="background: linear-gradient(180deg, #FBBF24 0%, #E6B84D 100%);"></div>
+        <p class="text-white/80 text-sm mb-1">微塵</p>
+        <p class="text-white/40 text-xs leading-relaxed">
+          星辰的低語<br>
+          飄散在<br>
+          空氣之中
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Continue Button -->
+    <button id="guide-continue-btn" class="mt-12 group relative px-10 py-3 border border-white/20 text-white/50 hover:text-white/80 hover:border-white/40 transition-all duration-500 tracking-widest text-xs">
+      <span>ENTER</span>
+    </button>
+
+    <p class="text-white/20 text-xs mt-6">
+      點擊巨石，喚醒沉睡的聲音
+    </p>
+
+  </div>
+
+  <!-- Main Scene -->
+  <main id="scene" class="fixed inset-0 opacity-0 transition-opacity duration-1000">
+
+    <!-- Sky Gradient Background -->
+    <div class="absolute inset-0 bg-gradient-to-b from-orange-400 via-pink-500 via-purple-600 to-indigo-950"></div>
+
+    <!-- Sun Glow -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-64 h-64 bg-orange-300/30 rounded-full blur-3xl"></div>
+
+    <!-- Ground -->
+    <div class="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-black via-indigo-950/80 to-transparent"></div>
+
+    <!-- Horizon Line -->
+    <div class="absolute bottom-1/3 left-0 right-0 h-px bg-gradient-to-r from-transparent via-orange-300/30 to-transparent"></div>
+
+    <!-- Monoliths Container -->
+    <div class="absolute bottom-1/4 left-0 right-0 flex justify-center items-end gap-8 md:gap-16 perspective-1000">
+
+      <!-- Bass Monolith -->
+      <div class="monolith-wrapper" data-track="bass"
+           role="button" tabindex="0" aria-label="低音音軌控制" aria-pressed="false">
+        <div class="monolith monolith-bass">
+          <div class="monolith-face front"></div>
+          <div class="monolith-face back"></div>
+          <div class="monolith-face left"></div>
+          <div class="monolith-face right"></div>
+          <div class="monolith-face top"></div>
+        </div>
+        <div class="monolith-label">SUB-BASS</div>
+        <div class="monolith-glow"></div>
+      </div>
+
+      <!-- Pad Monolith -->
+      <div class="monolith-wrapper" data-track="pad"
+           role="button" tabindex="0" aria-label="和弦鋪底音軌控制" aria-pressed="false">
+        <div class="monolith monolith-pad">
+          <div class="monolith-face front"></div>
+          <div class="monolith-face back"></div>
+          <div class="monolith-face left"></div>
+          <div class="monolith-face right"></div>
+          <div class="monolith-face top"></div>
+        </div>
+        <div class="monolith-label">CHORD PAD</div>
+        <div class="monolith-glow"></div>
+      </div>
+
+      <!-- Arpeggio Monolith -->
+      <div class="monolith-wrapper" data-track="arpeggio"
+           role="button" tabindex="0" aria-label="琶音音軌控制" aria-pressed="false">
+        <div class="monolith monolith-arp">
+          <div class="monolith-face front"></div>
+          <div class="monolith-face back"></div>
+          <div class="monolith-face left"></div>
+          <div class="monolith-face right"></div>
+          <div class="monolith-face top"></div>
+        </div>
+        <div class="monolith-label">ARPEGGIO</div>
+        <div class="monolith-glow"></div>
+      </div>
+
+      <!-- Texture Monolith -->
+      <div class="monolith-wrapper" data-track="texture"
+           role="button" tabindex="0" aria-label="紋理音軌控制" aria-pressed="false">
+        <div class="monolith monolith-texture">
+          <div class="monolith-face front"></div>
+          <div class="monolith-face back"></div>
+          <div class="monolith-face left"></div>
+          <div class="monolith-face right"></div>
+          <div class="monolith-face top"></div>
+        </div>
+        <div class="monolith-label">TEXTURE</div>
+        <div class="monolith-glow"></div>
+      </div>
+
+    </div>
+
+    <!-- Info -->
+    <div class="absolute bottom-4 left-4 text-white/30 text-xs font-mono">
+      <span id="chord-display">Dm</span> · <span id="bpm-display">90 BPM</span>
+    </div>
+
+    <!-- Title -->
+    <div class="absolute top-6 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-[0.3em]">
+      THE HARMONIC MONOLITHS
+    </div>
+
+  </main>
+
+  <!-- Audio Engine -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

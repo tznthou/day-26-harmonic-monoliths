@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="m1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#4A1A6B"/>
+    </linearGradient>
+    <linearGradient id="m2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D4820E"/>
+    </linearGradient>
+    <linearGradient id="m3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0E8E9E"/>
+    </linearGradient>
+    <linearGradient id="m4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#E6B84D"/>
+    </linearGradient>
+  </defs>
+  <!-- Sky -->
+  <rect width="32" height="32" fill="url(#sky)"/>
+  <!-- Sun glow -->
+  <circle cx="16" cy="10" r="4" fill="#fdba74" opacity="0.6"/>
+  <!-- Ground -->
+  <rect x="0" y="22" width="32" height="10" fill="#1e1b4b"/>
+  <!-- Monoliths -->
+  <rect x="4" y="14" width="4" height="12" rx="0.5" fill="url(#m1)"/>
+  <rect x="10" y="11" width="4" height="15" rx="0.5" fill="url(#m2)"/>
+  <rect x="18" y="13" width="4" height="13" rx="0.5" fill="url(#m3)"/>
+  <rect x="24" y="16" width="4" height="10" rx="0.5" fill="url(#m4)"/>
+</svg>
