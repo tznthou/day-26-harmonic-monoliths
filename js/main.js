@@ -91,18 +91,38 @@ function handleScreens() {
   const startScreen = document.getElementById('start-screen');
   const startBtn = document.getElementById('start-btn');
   const startBtnLabel = document.getElementById('start-btn-label');
+  let initStarted = false;
 
   startBtn.addEventListener('click', async () => {
+    // Single-flight: `disabled` blocks keyboard re-activation too,
+    // which CSS pointer-events alone does not
+    if (initStarted) return;
+    initStarted = true;
+    startBtn.disabled = true;
+
     // Loading state covers reverb impulse generation
     startBtn.classList.add('loading');
     startBtnLabel.textContent = 'AWAKENING';
 
-    const ok = await init();
+    let ok = false;
+    try {
+      ok = await init();
+    } catch (error) {
+      // Mid-init failure: a partial audio graph already exists, so a retry
+      // would double Transport schedules — require a reload instead
+      console.error('❌ Initialization failed:', error);
+      showErrorMessage('音訊引擎初始化失敗，請重新整理頁面。');
+      startBtnLabel.textContent = 'RELOAD REQUIRED';
+      return;
+    }
 
     if (ok) {
       startScreen.classList.add('hidden');
     } else {
-      // Restore button so the user can retry
+      // Tone.start() rejected (browser permission) before anything was
+      // built — safe to restore the button for a retry
+      initStarted = false;
+      startBtn.disabled = false;
       startBtn.classList.remove('loading');
       startBtnLabel.textContent = 'BEGIN';
     }
