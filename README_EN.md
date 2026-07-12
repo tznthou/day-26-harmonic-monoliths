@@ -5,7 +5,7 @@
 [![CSS 3D](https://img.shields.io/badge/CSS-3D%20Transforms-1572B6.svg)](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/perspective)
 [![Accessibility](https://img.shields.io/badge/A11y-ARIA%20Ready-green.svg)](https://www.w3.org/WAI/ARIA/)
 
-[← Back to Muripo HQ](https://tznthou.github.io/muripo-hq/) | [中文](README.md)
+[← Back to Muripo HQ](https://tznthou.github.io/muripo-hq/) | [🔊 Live Demo](https://monoliths.zeabur.app) | [中文](README.md)
 
 A generative music installation that lets you conduct a high-quality ambient concert through simple interactions. Four crystal monoliths rise from the ground, each controlling a musical dimension. As the sunset glow falls upon them, what you hear is not just notes—it's an ever-evolving soundscape.
 
@@ -100,10 +100,22 @@ Each monolith is an irregular polyhedron composed of multiple faces, implemented
 }
 ```
 
+### Music-Driven Visuals
+
+The visuals aren't decoration—they follow the music's heartbeat. Every animation is scheduled through `Tone.Draw` against the audio clock, so the flash you see is the note you hear:
+
+| Musical Event | Visual Response |
+|---------------|-----------------|
+| Note triggered | Its monolith pulses in brightness (WAAPI; bass 500ms / arpeggio 150ms / texture 350ms) |
+| Chord change | Four sky gradient layers crossfade (a distinct tint for Dm/Bb/F/C), while the Pad monolith swells with a slow glow |
+| Beat cycle | Float and glow animations run at 2 bars / 1 bar, locked to 90 BPM |
+
 ### Interaction
 
-- **Click/Touch a monolith**: Rises from / descends into the ground
-- **Keyboard**: Tab to navigate, Enter/Space to toggle
+- **Entry flow**: A single entry page with an AWAKENING loading state while the reverb impulse response generates
+- **Click/Touch a monolith**: Rises from / descends into the ground (the scene hint fades once the first monolith awakens)
+- **Keyboard**: Tab to navigate (`:focus-visible` rings), Enter/Space to toggle
+- **Master mute**: One button silences everything (`aria-pressed` synced, icon swaps)
 - **Raised state**: Track activates, volume fades in
 - **Lowered state**: Track mutes, volume fades out
 
@@ -186,6 +198,8 @@ day-26-harmonic-monoliths/
 ---
 
 ## Local Development
+
+> Don't feel like setting anything up? Just open **[monoliths.zeabur.app](https://monoliths.zeabur.app)** and listen.
 
 ```bash
 # Clone the project

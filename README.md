@@ -5,7 +5,7 @@
 [![CSS 3D](https://img.shields.io/badge/CSS-3D%20Transforms-1572B6.svg)](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/perspective)
 [![Accessibility](https://img.shields.io/badge/A11y-ARIA%20Ready-green.svg)](https://www.w3.org/WAI/ARIA/)
 
-[← 回到 Muripo HQ](https://tznthou.github.io/muripo-hq/) | [English](README_EN.md)
+[← 回到 Muripo HQ](https://tznthou.github.io/muripo-hq/) | [🔊 線上體驗](https://monoliths.zeabur.app) | [English](README_EN.md)
 
 一個生成式音樂裝置，讓你透過簡單的互動，指揮一場高品質的環境音樂會。四根從地面隆起的水晶巨石，各自掌控一個音樂維度。當夕陽餘暉灑落，你聽見的不只是音符，而是一場持續演化的聲音景觀。
 
@@ -100,10 +100,22 @@
 }
 ```
 
+### 音樂驅動視覺
+
+視覺不是裝飾，它跟著音樂的心跳走——所有動畫透過 `Tone.Draw` 對齊音訊時鐘，你看到的閃爍就是你聽到的音符：
+
+| 音樂事件 | 視覺回應 |
+|---------|---------|
+| 音符觸發 | 對應巨石亮度脈衝（WAAPI；bass 500ms / arpeggio 150ms / texture 350ms） |
+| 和弦轉換 | 四層天空漸層 crossfade（Dm/Bb/F/C 各有色調），Pad 巨石緩慢揚起光暈 |
+| 節拍脈動 | 浮動與光暈動畫週期對齊 90 BPM（2 小節 / 1 小節） |
+
 ### 互動方式
 
-- **點擊/觸控巨石**：從地面升起/降下
-- **鍵盤操作**：Tab 切換焦點，Enter/Space 觸發
+- **進場流程**：單一入口頁，AWAKENING 載入動畫等待 Reverb 空間感生成完成
+- **點擊/觸控巨石**：從地面升起/降下（第一根巨石甦醒後，場景提示自動淡出）
+- **鍵盤操作**：Tab 切換焦點（`:focus-visible` 焦點環），Enter/Space 觸發
+- **主靜音**：一鍵靜音全場（`aria-pressed` 狀態同步 + 圖示切換）
 - **升起狀態**：該音軌啟動，音量漸入
 - **降下狀態**：該音軌靜音，音量漸出
 
@@ -186,6 +198,8 @@ day-26-harmonic-monoliths/
 ---
 
 ## 本地開發
+
+> 不想架環境？直接開 **[monoliths.zeabur.app](https://monoliths.zeabur.app)** 就能聽。
 
 ```bash
 # 複製專案
