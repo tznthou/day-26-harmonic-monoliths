@@ -4,7 +4,7 @@
  */
 
 import { getBassNote, onChordChange } from '../harmony.js';
-import { humanizeTime, humanizeVelocity } from '../transport.js';
+import { humanizeTime, humanizeVelocity, emitNote } from '../transport.js';
 import { getEffectsInput } from '../effects.js';
 
 let synth, filter, lfo, gain;
@@ -66,11 +66,7 @@ export function initBass() {
     const velocity = humanizeVelocity(0.85, 0.1);
 
     synth.triggerAttackRelease(note, '2n', humanizedTime, velocity);
-
-    // Notify visual layer (rendered at audio time via Tone.Draw)
-    document.dispatchEvent(new CustomEvent('monolith:note', {
-      detail: { track: 'bass', velocity, time: humanizedTime }
-    }));
+    emitNote('bass', velocity, humanizedTime);
   }, '2n'); // Half note pattern
 
   // Listen for chord changes

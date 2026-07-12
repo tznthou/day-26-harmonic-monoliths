@@ -4,7 +4,7 @@
  */
 
 import { getArpeggioNotes } from '../harmony.js';
-import { humanizeTime, humanizeVelocity } from '../transport.js';
+import { humanizeTime, humanizeVelocity, emitNote } from '../transport.js';
 import { getEffectsInput } from '../effects.js';
 
 let synth, filter, gain;
@@ -75,11 +75,7 @@ export function initArpeggio() {
     const velocity = humanizeVelocity(0.7, 0.2);
 
     synth.triggerAttackRelease(note, '16n', humanizedTime, velocity);
-
-    // Notify visual layer (rendered at audio time via Tone.Draw)
-    document.dispatchEvent(new CustomEvent('monolith:note', {
-      detail: { track: 'arpeggio', velocity, time: humanizedTime }
-    }));
+    emitNote('arpeggio', velocity, humanizedTime);
 
     noteIndex++;
 

@@ -63,3 +63,16 @@ export function getCurrentBeat() {
   const [bars, beats] = position.split(':').map(Number);
   return bars * 4 + beats;
 }
+
+/**
+ * Notify the visual layer that a note played.
+ * The scene manager renders the pulse at audio time via Tone.Draw.
+ * @param {string} track - Track name (bass, arpeggio, texture)
+ * @param {number} velocity - Note velocity (0-1)
+ * @param {number} time - Audio-context time the note plays
+ */
+export function emitNote(track, velocity, time) {
+  document.dispatchEvent(new CustomEvent('monolith:note', {
+    detail: { track, velocity, time }
+  }));
+}
