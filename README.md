@@ -255,6 +255,12 @@ MIDI 的廉價感來自於完美。當每個音符都精準地落在網格上，
 
 ---
 
+## 作者
+
+子超 - [tznthou@gmail.com](mailto:tznthou@gmail.com)
+
+---
+
 ## 相關專案
 
 - [Day-17 Aura Moods](https://github.com/tznthou/day-17-aura-moods) - 情緒光暈色彩生成器
