@@ -178,7 +178,6 @@ day-26-harmonic-monoliths/
 │       └── monolith.js        # 巨石 3D 控制
 ├── assets/
 │   └── preview.png            # 預覽圖
-├── package.json
 ├── LICENSE
 ├── README.md
 └── README_EN.md
@@ -193,11 +192,8 @@ day-26-harmonic-monoliths/
 git clone https://github.com/tznthou/day-26-harmonic-monoliths.git
 cd day-26-harmonic-monoliths
 
-# 安裝依賴
-npm install
-
-# 啟動開發伺服器
-npm run dev
+# 啟動開發伺服器（純靜態網站，免安裝依賴）
+npx serve -p 3000
 
 # 開啟瀏覽器
 open http://localhost:3000

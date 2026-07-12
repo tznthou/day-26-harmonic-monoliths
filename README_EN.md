@@ -178,7 +178,6 @@ day-26-harmonic-monoliths/
 │       └── monolith.js        # Monolith 3D control
 ├── assets/
 │   └── preview.png            # Preview image
-├── package.json
 ├── LICENSE
 ├── README.md
 └── README_EN.md
@@ -193,11 +192,8 @@ day-26-harmonic-monoliths/
 git clone https://github.com/tznthou/day-26-harmonic-monoliths.git
 cd day-26-harmonic-monoliths
 
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+# Start development server (pure static site, no install needed)
+npx serve -p 3000
 
 # Open browser
 open http://localhost:3000
