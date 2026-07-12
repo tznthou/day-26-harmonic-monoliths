@@ -32,6 +32,41 @@ body {
 }
 
 /* ============================================
+   Sky Layers - chord-driven crossfade
+   ============================================ */
+
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 4s ease-in-out;
+}
+
+.sky-layer.active {
+  opacity: 1;
+}
+
+/* Dm (i) - home: the original sunset */
+.sky-dm {
+  background: linear-gradient(180deg, #fb923c 0%, #ec4899 38%, #9333ea 68%, #1e1b4b 100%);
+}
+
+/* Bb (VI) - warm rose dusk */
+.sky-bb {
+  background: linear-gradient(180deg, #f97316 0%, #f43f5e 38%, #a21caf 68%, #1e1b4b 100%);
+}
+
+/* F (III) - golden hour brightness */
+.sky-f {
+  background: linear-gradient(180deg, #fbbf24 0%, #fb923c 38%, #a855f7 68%, #1e1b4b 100%);
+}
+
+/* C (VII) - deepening violet twilight */
+.sky-c {
+  background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 38%, #6d28d9 68%, #1e1b4b 100%);
+}
+
+/* ============================================
    Monolith Wrapper
    ============================================ */
 
@@ -41,6 +76,19 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+/* Keyboard focus ring */
+.monolith-wrapper:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 10px;
+  border-radius: 6px;
+}
+
+#mute-btn:focus-visible,
+#start-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 3px;
 }
 
 .monolith-wrapper:hover .monolith {
@@ -305,8 +353,9 @@ body {
   }
 }
 
+/* 2 bars @ 90 BPM = 5.333s - breathing in musical time */
 .monolith-wrapper.active .monolith {
-  animation: float 4s ease-in-out infinite;
+  animation: float 5.333s ease-in-out infinite;
 }
 
 @keyframes pulse-glow {
@@ -320,8 +369,9 @@ body {
   }
 }
 
+/* 1 bar @ 90 BPM = 2.667s */
 .monolith-wrapper.active .monolith-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
+  animation: pulse-glow 2.667s ease-in-out infinite;
 }
 
 /* ============================================
@@ -337,4 +387,28 @@ body {
 
 #start-screen.hidden {
   animation: fade-out 1s forwards;
+}
+
+/* BEGIN button loading state (covers reverb generation) */
+@keyframes breathe {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+
+#start-btn.loading {
+  pointer-events: none;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+#start-btn.loading #start-btn-label {
+  animation: breathe 1.2s ease-in-out infinite;
+}
+
+/* ============================================
+   Scene Hint
+   ============================================ */
+
+#scene-hint.dismissed {
+  opacity: 0;
+  pointer-events: none;
 }

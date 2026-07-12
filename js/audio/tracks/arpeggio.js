@@ -76,6 +76,11 @@ export function initArpeggio() {
 
     synth.triggerAttackRelease(note, '16n', humanizedTime, velocity);
 
+    // Notify visual layer (rendered at audio time via Tone.Draw)
+    document.dispatchEvent(new CustomEvent('monolith:note', {
+      detail: { track: 'arpeggio', velocity, time: humanizedTime }
+    }));
+
     noteIndex++;
 
     // Occasionally change pattern for variation

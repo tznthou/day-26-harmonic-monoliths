@@ -44,32 +44,17 @@
 </head>
 <body class="bg-black overflow-hidden">
 
-  <!-- Start Screen -->
+  <!-- Start Screen (merged with guide) -->
   <div id="start-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-orange-900 via-purple-900 to-black">
-    <h1 class="text-4xl md:text-6xl font-light text-white/90 mb-4 tracking-widest">
+    <h1 class="text-3xl md:text-5xl font-light text-white/90 mb-3 tracking-widest text-center px-4">
       THE HARMONIC MONOLITHS
     </h1>
-    <p class="text-white/50 text-sm md:text-base mb-12 tracking-wide">
+    <p class="text-white/50 text-sm md:text-base mb-10 tracking-wide">
       和聲巨石
     </p>
-    <button id="start-btn" class="group relative px-12 py-4 border border-white/30 text-white/70 hover:text-white hover:border-white/60 transition-all duration-500 tracking-widest text-sm">
-      <span class="relative z-10">BEGIN</span>
-      <div class="absolute inset-0 bg-white/5 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-    </button>
-    <p class="text-white/30 text-xs mt-8">
-      Click the monoliths to awaken their voices
-    </p>
-  </div>
-
-  <!-- Guide Screen -->
-  <div id="guide-screen" class="fixed inset-0 z-40 flex flex-col items-center justify-center bg-gradient-to-b from-orange-900 via-purple-900 to-black opacity-0 pointer-events-none transition-opacity duration-1000">
-
-    <h2 class="text-2xl md:text-3xl font-light text-white/70 mb-12 tracking-widest">
-      四柱之聲
-    </h2>
 
     <!-- Four Monolith Descriptions -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 px-8 max-w-4xl">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10 px-8 max-w-4xl mb-12">
 
       <!-- Bass -->
       <div class="flex flex-col items-center text-center">
@@ -117,22 +102,25 @@
 
     </div>
 
-    <!-- Continue Button -->
-    <button id="guide-continue-btn" class="mt-12 group relative px-10 py-3 border border-white/20 text-white/50 hover:text-white/80 hover:border-white/40 transition-all duration-500 tracking-widest text-xs">
-      <span>ENTER</span>
+    <button id="start-btn" class="group relative px-12 py-4 border border-white/30 text-white/70 hover:text-white hover:border-white/60 transition-all duration-500 tracking-widest text-sm">
+      <span id="start-btn-label" class="relative z-10">BEGIN</span>
+      <div class="absolute inset-0 bg-white/5 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
     </button>
-
-    <p class="text-white/20 text-xs mt-6">
-      點擊巨石，喚醒沉睡的聲音
+    <p class="text-white/30 text-xs mt-8">
+      Click the monoliths to awaken their voices
     </p>
-
   </div>
 
   <!-- Main Scene -->
   <main id="scene" class="fixed inset-0 opacity-0 transition-opacity duration-1000">
 
-    <!-- Sky Gradient Background -->
-    <div class="absolute inset-0 bg-gradient-to-b from-orange-400 via-pink-500 via-purple-600 to-indigo-950"></div>
+    <!-- Sky Gradient Background - crossfades with chord changes -->
+    <div id="sky" class="absolute inset-0" aria-hidden="true">
+      <div class="sky-layer sky-dm active" data-chord="Dm"></div>
+      <div class="sky-layer sky-bb" data-chord="Bb"></div>
+      <div class="sky-layer sky-f" data-chord="F"></div>
+      <div class="sky-layer sky-c" data-chord="C"></div>
+    </div>
 
     <!-- Sun Glow -->
     <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-64 h-64 bg-orange-300/30 rounded-full blur-3xl"></div>
@@ -205,13 +193,34 @@
     </div>
 
     <!-- Info -->
-    <div class="absolute bottom-4 left-4 text-white/30 text-xs font-mono">
-      <span id="chord-display">Dm</span> · <span id="bpm-display">90 BPM</span>
+    <div class="absolute bottom-4 left-4 font-mono flex items-baseline gap-2">
+      <span id="chord-display" class="text-white/60 text-base transition-opacity duration-300">Dm</span>
+      <span id="bpm-display" class="text-white/30 text-xs">90 BPM</span>
     </div>
+
+    <!-- Mute Button -->
+    <button id="mute-btn" aria-label="靜音" aria-pressed="false"
+            class="absolute bottom-4 right-4 w-9 h-9 flex items-center justify-center text-white/40 hover:text-white/80 transition-colors duration-300">
+      <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5 L6 9 H2 v6 h4 l5 4 z"></path>
+        <path d="M15.5 8.5 a5 5 0 0 1 0 7"></path>
+        <path d="M18.5 5.5 a9 9 0 0 1 0 13"></path>
+      </svg>
+      <svg id="icon-sound-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+        <path d="M11 5 L6 9 H2 v6 h4 l5 4 z"></path>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
 
     <!-- Title -->
     <div class="absolute top-6 left-1/2 -translate-x-1/2 text-white/40 text-xs tracking-[0.3em]">
       THE HARMONIC MONOLITHS
+    </div>
+
+    <!-- First-time Hint (fades out on first awakening) -->
+    <div id="scene-hint" class="absolute top-16 left-1/2 -translate-x-1/2 text-white/50 text-sm tracking-wide transition-opacity duration-1000">
+      點擊巨石，喚醒沉睡的聲音
     </div>
 
   </main>

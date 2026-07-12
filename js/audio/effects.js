@@ -3,8 +3,11 @@
  * Master effects: Compressor → Reverb → Delay → Limiter
  */
 
+const DEFAULT_MASTER_LEVEL = 0.8;
+
 let compressor, reverb, delay, limiter;
 let masterGain;
+let isMuted = false;
 
 /**
  * Initialize effects chain
@@ -12,7 +15,7 @@ let masterGain;
  */
 export async function initEffects() {
   // Master gain for overall volume control
-  masterGain = new Tone.Gain(0.8).toDestination();
+  masterGain = new Tone.Gain(DEFAULT_MASTER_LEVEL).toDestination();
 
   // Limiter - prevents clipping
   limiter = new Tone.Limiter(-1).connect(masterGain);
@@ -68,6 +71,16 @@ export function getEffectsInput() {
  */
 export function setMasterVolume(level, rampTime = 0.1) {
   masterGain.gain.rampTo(level, rampTime);
+}
+
+/**
+ * Toggle master mute
+ * @returns {boolean} New muted state
+ */
+export function toggleMute() {
+  isMuted = !isMuted;
+  masterGain.gain.rampTo(isMuted ? 0 : DEFAULT_MASTER_LEVEL, 0.3);
+  return isMuted;
 }
 
 /**

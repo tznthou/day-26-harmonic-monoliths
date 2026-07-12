@@ -67,6 +67,11 @@ export function initTexture() {
       const velocity = humanizeVelocity(0.3, 0.15);
 
       synth.triggerAttackRelease(note, '8n', humanizedTime, velocity);
+
+      // Notify visual layer (rendered at audio time via Tone.Draw)
+      document.dispatchEvent(new CustomEvent('monolith:note', {
+        detail: { track: 'texture', velocity, time: humanizedTime }
+      }));
     }
   }, '8n');
 }

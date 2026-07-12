@@ -15,6 +15,8 @@ export class Monolith {
     this.track = trackModule;
     this.isActive = false;
 
+    this.monolithEl = element.querySelector('.monolith');
+
     this.bindEvents();
   }
 
@@ -64,6 +66,11 @@ export class Monolith {
     if (this.track.start) {
       this.track.start();
     }
+
+    // First awakening dismisses the scene hint
+    document.dispatchEvent(new CustomEvent('monolith:awakened', {
+      detail: { track: this.trackName }
+    }));
   }
 
   /**
@@ -88,5 +95,25 @@ export class Monolith {
    */
   getState() {
     return this.isActive;
+  }
+
+  /**
+   * Flash the crystal in sync with a note.
+   * Uses Web Animations API on `filter` only - it composes cleanly
+   * with the CSS float/glow animations (which own transform/opacity).
+   * @param {number} velocity - Note velocity (0-1), scales brightness
+   * @param {number} duration - Flash duration in ms
+   */
+  pulse(velocity = 0.8, duration = 300) {
+    if (!this.monolithEl) return;
+
+    this.monolithEl.animate(
+      [
+        { filter: 'brightness(1)' },
+        { filter: `brightness(${1 + velocity * 0.9})`, offset: 0.15 },
+        { filter: 'brightness(1)' }
+      ],
+      { duration, easing: 'ease-out' }
+    );
   }
 }

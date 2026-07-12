@@ -33,6 +33,7 @@ function showErrorMessage(message) {
 
 /**
  * Initialize all systems
+ * @returns {Promise<boolean>} true if initialization succeeded
  */
 async function init() {
   console.log('🗿 The Harmonic Monoliths - Initializing...');
@@ -44,7 +45,7 @@ async function init() {
   } catch (error) {
     console.error('❌ Audio context failed to start:', error);
     showErrorMessage('無法啟動音訊系統，請檢查瀏覽器權限或重新整理頁面。');
-    return;
+    return false;
   }
 
   // Initialize audio systems
@@ -79,37 +80,32 @@ async function init() {
   showScene();
 
   console.log('✨ System ready - click the monoliths!');
+  return true;
 }
 
 /**
- * Handle screen transitions
+ * Handle screen transition: single click on BEGIN
+ * initializes audio (user gesture) with a loading state
  */
 function handleScreens() {
   const startScreen = document.getElementById('start-screen');
-  const guideScreen = document.getElementById('guide-screen');
   const startBtn = document.getElementById('start-btn');
-  const guideContinueBtn = document.getElementById('guide-continue-btn');
+  const startBtnLabel = document.getElementById('start-btn-label');
 
-  // Start → Guide
-  startBtn.addEventListener('click', () => {
-    // Hide start screen
-    startScreen.classList.add('hidden');
+  startBtn.addEventListener('click', async () => {
+    // Loading state covers reverb impulse generation
+    startBtn.classList.add('loading');
+    startBtnLabel.textContent = 'AWAKENING';
 
-    // Show guide screen
-    setTimeout(() => {
-      guideScreen.style.opacity = '1';
-      guideScreen.style.pointerEvents = 'auto';
-    }, 500);
-  });
+    const ok = await init();
 
-  // Guide → Main Scene
-  guideContinueBtn.addEventListener('click', async () => {
-    // Hide guide screen
-    guideScreen.style.opacity = '0';
-    guideScreen.style.pointerEvents = 'none';
-
-    // Initialize and show main scene
-    await init();
+    if (ok) {
+      startScreen.classList.add('hidden');
+    } else {
+      // Restore button so the user can retry
+      startBtn.classList.remove('loading');
+      startBtnLabel.textContent = 'BEGIN';
+    }
   });
 }
 
