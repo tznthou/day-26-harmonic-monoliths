@@ -5,7 +5,7 @@
 [![CSS 3D](https://img.shields.io/badge/CSS-3D%20Transforms-1572B6.svg)](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/perspective)
 [![Accessibility](https://img.shields.io/badge/A11y-ARIA%20Ready-green.svg)](https://www.w3.org/WAI/ARIA/)
 
-[← 回到 Muripo HQ](https://tznthou.github.io/muripo-hq/) | [🔊 線上體驗](https://monoliths.zeabur.app) | [English](README_EN.md)
+[← 回到 Muripo HQ](https://tznthou.github.io/muripo-hq/) | [🔊 線上體驗](https://tznthou.github.io/day-26-harmonic-monoliths/) | [English](README_EN.md)
 
 一個生成式音樂裝置，讓你透過簡單的互動，指揮一場高品質的環境音樂會。四根從地面隆起的水晶巨石，各自掌控一個音樂維度。當夕陽餘暉灑落，你聽見的不只是音符，而是一場持續演化的聲音景觀。
 
@@ -199,7 +199,7 @@ day-26-harmonic-monoliths/
 
 ## 本地開發
 
-> 不想架環境？直接開 **[monoliths.zeabur.app](https://monoliths.zeabur.app)** 就能聽。
+> 不想架環境？直接開 **[tznthou.github.io/day-26-harmonic-monoliths](https://tznthou.github.io/day-26-harmonic-monoliths/)** 就能聽。
 
 ```bash
 # 複製專案

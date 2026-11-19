@@ -5,7 +5,7 @@
 [![CSS 3D](https://img.shields.io/badge/CSS-3D%20Transforms-1572B6.svg)](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/perspective)
 [![Accessibility](https://img.shields.io/badge/A11y-ARIA%20Ready-green.svg)](https://www.w3.org/WAI/ARIA/)
 
-[← Back to Muripo HQ](https://tznthou.github.io/muripo-hq/) | [🔊 Live Demo](https://monoliths.zeabur.app) | [中文](README.md)
+[← Back to Muripo HQ](https://tznthou.github.io/muripo-hq/) | [🔊 Live Demo](https://tznthou.github.io/day-26-harmonic-monoliths/) | [中文](README.md)
 
 A generative music installation that lets you conduct a high-quality ambient concert through simple interactions. Four crystal monoliths rise from the ground, each controlling a musical dimension. As the sunset glow falls upon them, what you hear is not just notes—it's an ever-evolving soundscape.
 
@@ -199,7 +199,7 @@ day-26-harmonic-monoliths/
 
 ## Local Development
 
-> Don't feel like setting anything up? Just open **[monoliths.zeabur.app](https://monoliths.zeabur.app)** and listen.
+> Don't feel like setting anything up? Just open **[tznthou.github.io/day-26-harmonic-monoliths](https://tznthou.github.io/day-26-harmonic-monoliths/)** and listen.
 
 ```bash
 # Clone the project
